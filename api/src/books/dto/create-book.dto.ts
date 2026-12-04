@@ -1,4 +1,5 @@
 import { Type } from 'class-transformer';
+
 import {
   IsInt,
   IsNotEmpty,
@@ -19,6 +20,11 @@ export class CreateBookDto {
   @IsString()
   @IsNotEmpty()
   isbn!: string;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  totalCopies!: number;
 
   @IsOptional()
   @Type(() => Number)

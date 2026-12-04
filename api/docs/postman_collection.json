@@ -54,9 +54,9 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Postman Test User\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}"
+              "raw": "{\n  \"name\": \"Postman Test User\",\n  \"email\": \"auth.test.20261203@example.com\",\n  \"password\": \"LibraryTest2026!\"\n}"
             },
-            "url": "{{baseUrl}}/auth/register"
+            "url": "http://localhost:3000/auth/register"
           }
         },
         {
