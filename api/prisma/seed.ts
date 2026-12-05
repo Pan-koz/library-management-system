@@ -1,4 +1,6 @@
+
 import "dotenv/config";
+
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 
@@ -11,6 +13,7 @@ const prisma = new PrismaClient({ adapter });
 async function main() {
   console.log("Starting database seeding...");
 
+  // Create genres
   const genreNames = [
     "Fiction",
     "Technology",
@@ -30,6 +33,7 @@ async function main() {
 
   const [fiction, technology, history, science] = genres;
 
+  // Create books
   const books = [
     {
       title: "Things Fall Apart",
@@ -169,6 +173,7 @@ async function main() {
     });
   }
 
+  // Create users
   const users = [
     {
       name: "John Kamau",
@@ -190,8 +195,35 @@ async function main() {
     });
   }
 
+  // Create library spaces
+  const spaces = [
+    {
+      name: "Study Room A",
+      description: "Quiet individual study room",
+      capacity: 2,
+    },
+    {
+      name: "Study Room B",
+      description: "Group study room",
+      capacity: 6,
+    },
+    {
+      name: "Conference Room",
+      description: "Library meeting and discussion room",
+      capacity: 10,
+    },
+  ];
+
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: {},
+      create: space,
+    });
+  }
+
   console.log("Database seeding completed successfully!");
-  console.log("4 genres, 16 books, and 2 users processed.");
+  console.log("4 genres, 16 books, 2 users, and 3 spaces processed.");
 }
 
 main()
@@ -202,3 +234,4 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
+
